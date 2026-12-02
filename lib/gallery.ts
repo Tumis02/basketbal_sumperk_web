@@ -53,9 +53,9 @@ export function getGalleryPhotosFromDir(
 
   return files
     .filter((file) => IMAGE_EXTENSIONS.has(path.extname(file).toLowerCase()))
-    .sort()
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
     .map((file, index) => ({
-      src: `/${dir}/${file}`,
+      src: `/${dir}/${encodeURIComponent(file)}`,
       alt: altPrefix ? `${altPrefix} – fotka ${index + 1}` : toAltText(file),
     }));
 }

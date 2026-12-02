@@ -11,6 +11,7 @@ export const metadata = pageMetadata({
 
 export default function FotogaleriePage() {
   const photos = [
+    ...getGalleryPhotosFromDir("fotogalerie", "Basketbal 21. 11. 2026"),
     ...getGalleryPhotos(),
     ...getGalleryPhotosFromDir("kemp", "Basketbalový kemp 2026"),
     ...getGalleryPhotosFromDir("primestak", "Příměstský kemp 2026"),
